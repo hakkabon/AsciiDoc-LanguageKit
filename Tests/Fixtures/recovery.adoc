@@ -1,0 +1,9 @@
+= Recovery trial
+
+An *unfinished emphasis
+
+----
+let value = 1
+== Following section
+
+The heading remains visible when the listing has no closing delimiter.

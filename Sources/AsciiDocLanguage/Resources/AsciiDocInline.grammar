@@ -1,0 +1,28 @@
+> Inline
+lexical {
+    token LINK_START = /(?:link:)?https?:\x2F\x2F[^ \t\r\n\[\]]+\[/;
+    token DOUBLE = /\*\*|__/;
+    token STAR = /(?<![\p{L}\p{N}])\*(?=\S)|(?<=\S)\*(?![\p{L}\p{N}])/;
+    token UNDER = /(?<![\p{L}\p{N}])_(?=\S)|(?<=\S)_(?![\p{L}\p{N}])/;
+    token TICK = /`/;
+    token CLOSE = /\]/;
+    token OPEN = /\[/;
+    token NEWLINE = /\r\n|[\r\n]/;
+    token TEXT = /[^*_`\[\]\r\n \t]+|[ \t]+|[*_]/;
+}
+Inline ::= Parts;
+Parts ::= Part Parts | ε;
+Part ::= Strong | Emphasis | Code | Link | Text;
+Strong ::= STAR StrongText STAR;
+StrongText ::= StrongAtom StrongText | ε;
+StrongAtom ::= DOUBLE | TEXT | UNDER | TICK | OPEN | CLOSE | LINK_START;
+Emphasis ::= UNDER EmphasisText UNDER;
+EmphasisText ::= EmphasisAtom EmphasisText | ε;
+EmphasisAtom ::= DOUBLE | TEXT | STAR | TICK | OPEN | CLOSE | LINK_START;
+Code ::= TICK CodeText TICK;
+CodeText ::= CodeAtom CodeText | ε;
+CodeAtom ::= DOUBLE | TEXT | STAR | UNDER | OPEN | CLOSE | LINK_START;
+Link ::= LINK_START LinkText CLOSE;
+LinkText ::= LinkAtom LinkText | ε;
+LinkAtom ::= DOUBLE | TEXT | STAR | UNDER | TICK | OPEN;
+Text ::= DOUBLE | TEXT | OPEN | CLOSE | NEWLINE;

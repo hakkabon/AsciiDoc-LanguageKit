@@ -1,0 +1,16 @@
+= Grammar-native authoring
+:author: Uffe
+
+A *small* _readable_ document with `code` and https://example.test[a link].
+
+* First item
+* Second item
+
+[source,swift]
+----
+let greeting = "Hello"
+----
+
+....
+*This stays literal.*
+....

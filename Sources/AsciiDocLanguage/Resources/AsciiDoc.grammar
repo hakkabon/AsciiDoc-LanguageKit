@@ -1,0 +1,30 @@
+> Document
+lexical {
+    token FENCE = /(?m)^----[ \t]*(?:\r\n|[\r\n]|$)/;
+    token DOTS = /(?m)^\.\.\.\.[ \t]*(?:\r\n|[\r\n]|$)/;
+    token HEADING = /(?m)^={1,6}[ \t]+[^\r\n]*(?:\r\n|[\r\n]|$)/;
+    token ATTRIBUTE = /(?m)^:[A-Za-z_][A-Za-z0-9_-]*:[^\r\n]*(?:\r\n|[\r\n]|$)/;
+    token SOURCE = /(?m)^\[source(?:,[A-Za-z0-9_+.-]+)?\][ \t]*(?:\r\n|[\r\n]|$)/;
+    token ITEM = /(?m)^(?:\*|\.|[0-9]+\.)[ \t]+[^\r\n]*(?:\r\n|[\r\n]|$)/;
+    token COMMENT = /(?m)^\x2F\x2F[^\r\n]*(?:\r\n|[\r\n]|$)/;
+    token UNSUPPORTED = /(?m)^(?:include::|image::|ifdef::|ifndef::|endif::|\|===|====|\+\+\+\+|\[)[^\r\n]*(?:\r\n|[\r\n]|$)/;
+    token BLANK = /(?m)^[ \t]*(?:\r\n|[\r\n])/;
+    token TEXT = /[^\r\n]+(?:\r\n|[\r\n]|$)/;
+}
+Document ::= Blocks;
+Blocks ::= Block Blocks | ε;
+Block ::= Heading | Attribute | SourceBlock | Listing | Literal | Item | Paragraph | Comment | Unsupported | Blank;
+Heading ::= HEADING;
+Attribute ::= ATTRIBUTE;
+SourceBlock ::= SOURCE Listing;
+Listing ::= FENCE ListingLines FENCE;
+ListingLines ::= ListingLine ListingLines | ε;
+ListingLine ::= TEXT | HEADING | ATTRIBUTE | SOURCE | ITEM | COMMENT | UNSUPPORTED | BLANK | DOTS;
+Literal ::= DOTS LiteralLines DOTS;
+LiteralLines ::= LiteralLine LiteralLines | ε;
+LiteralLine ::= TEXT | HEADING | ATTRIBUTE | SOURCE | ITEM | COMMENT | UNSUPPORTED | BLANK | FENCE;
+Item ::= ITEM;
+Paragraph ::= TEXT;
+Comment ::= COMMENT;
+Unsupported ::= UNSUPPORTED;
+Blank ::= BLANK;
