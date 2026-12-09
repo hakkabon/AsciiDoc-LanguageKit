@@ -14,7 +14,11 @@ final class AsciiDocGrammar {
     let specification: LexicalSpecification
     init(_ resource: String) {
         do {
-            let url = Bundle.module.url(forResource: resource, withExtension: "grammar")!
+            // SwiftPM builds use a command-line resource layout. Installed Apple apps
+            // carry package bundles in their resource directory instead.
+            let packaged = Bundle.main.resourceURL?.appendingPathComponent("AsciiDoc-LanguageKit_AsciiDocLanguage.bundle")
+            let resources = packaged.flatMap(Bundle.init(url:)) ?? Bundle.module
+            let url = resources.url(forResource: resource, withExtension: "grammar")!
             let reader = GrammarParser(grammar: try String(contentsOf: url, encoding: .utf8), reportsDiagnostics: false)
             let syntax = reader.parse()
             precondition(reader.diagnostics.isEmpty, "Invalid bundled \(resource) grammar: \(reader.diagnostics)")
